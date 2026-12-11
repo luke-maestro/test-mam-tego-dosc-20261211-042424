@@ -60,10 +60,29 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: prototyp · pytanie: akceptacja prototypu context/foundation/prototyp: Opis: Zaakceptowany opis „Dziennik biegów” jest gotowy do budowy. Prototyp to jedna strona na telefon, na której wpisujesz datę, dystans i czas, a aplikacja pokazuje tempo na kilometr i sumę kilometrów tygodnia. Czym prototyp różni się od gotowej aplikacji: dane są zmyślone i znikają po odświeżeniu strony; w gotowej aplikacji biegi zostają w przeglądarce telefonu i nie ma w niej zmyślonych biegów. Rekomendacja: opublikuj, jeśli wygląd i dwa kroki przykładu Ci pasują. Pytanie: czy opublikować prototyp jako podstawę budowy? „opublikuj” to też zgoda na instalację Node.js i przeglądarki do testów, bez administratora. Gotowe odpowiedzi: „opublikuj”, „popraw”, „zostaw”. (odpowiedź człowieka: „opublikuj”) · rekomendacja: opublikuj · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (akceptacja przed budową)
 - rodzaj: inne · krok: prd · pytanie: czy PRD to projekt od zera czy zmiana istniejącego (repo ma już commity startu)? · rekomendacja: od zera (greenfield), bo opis mówi „nowa — działa; przejęta — nie działa” · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: prd · pytanie: jakie przybliżone wielkości wpisać w PRD (liczba użytkowników, ruch, dane), skoro opis ich nie podaje wprost? · rekomendacja: jedna biegaczka, kilka wpisów w tygodniu, ok. 200 biegów rocznie, z jej „cztery razy w tygodniu” · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: technologia · pytanie: w czym zbudować Dziennik biegów: zostać przy technologii zaakceptowanego prototypu (zwykła strona HTML, CSS i JavaScript, bez budowania i bez biblioteki wyglądu) czy wziąć framework z krokiem budowania? · rekomendacja: zostać przy technologii prototypu, bo to jeden ekran bez serwera, bazy i kont, a sam CSS prototypu buduje ciemne tło i duże liczby · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: technologia · pytanie: którą wersję Node.js wpisać do mise.toml (potrzebna do testów Playwright i narzędzi projektu)? · rekomendacja: bieżąca wersja LTS z opisu, 26.15.0 (mise latest node@lts), do instalacji po akceptacji · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: technologia · pytanie: jaki hosting zaproponować w tech-stack.md? · rekomendacja: hosting plików statycznych z podglądem gałęzi (propozycja cloudflare-pages, nic nie wiąże; wybiera krok infrastruktura) · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
 ## Wymagania komputera
+
+- git: potrzebny do repo i zabezpieczeń projektu · sprawdzone: `git --version` · wynik: spełnione (2.43.0)
+- python3: potrzebny do zabezpieczeń projektu i skryptów Factory · sprawdzone: `python3 --version` · wynik: spełnione (3.12.3)
+- gitleaks: potrzebny do skanu sekretów w zabezpieczeniach projektu · sprawdzone: `gitleaks version` · wynik: spełnione (8.30.1)
+- mise: instaluje Node.js w folderze projektu bez roota · sprawdzone: `mise --version` · wynik: spełnione (2026.11.4)
+- Node.js 26.15.0 (bieżąca wersja LTS, npm przychodzi z nim; w `mise.toml`) · sprawdzone: `mise registry node` (core:node, bez roota), `mise latest node@lts` (26.15.0), `mise ls --installed node` (jest tylko 24.24.0) · wynik: do instalacji po akceptacji
+- szkielet: strona prototypu kopiowana bez narzędzia szkieletu, więc w `mise.toml` nie ma osobnego narzędzia szkieletu · sprawdzone: `starter_id: prototyp` w `tech-stack.md` · wynik: spełnione
+- Playwright 1.65.0 z Chromium 1280×800 i 390×844, w kontenerze projektu `factory-projekt:v1.65.0-1`, bez roota i bez `docker run` · sprawdzone: `ls $PLAYWRIGHT_BROWSERS_PATH` (jest chromium-1254), pakiet `@playwright/test` 1.65.0 dojdzie w kawałku pierwszym · wynik: spełnione
+- usługi, które muszą działać: żadna (bez bazy, serwera i kont) · sprawdzone: `tech-stack.md` · wynik: spełnione
+- porty: aplikacja nie nasłuchuje; ewentualny podgląd lokalny na 8080 · sprawdzone: `/proc/net/tcp` bez nasłuchu na 1F90 · wynik: spełnione
+- pamięć: Chromium z testami potrzebuje ok. 1 GB · sprawdzone: `free -m` (7935 MB razem, 5471 MB dostępne) · wynik: spełnione
+- dysk: ok. 1 GB na Node.js, pakiet i przeglądarkę · sprawdzone: `df -h .` (2,9 GB wolne w folderze projektu, 67 GB na dysku głównym) · wynik: spełnione
+
+## Ścieżki na żywo
+
+- brak
 
 ## Sprawdzalność scenariusza
 
@@ -82,5 +101,6 @@ Pytania podważające i odpowiedzi człowieka:
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | ec3a1694-2905-4ffb-b76b-67a7db779f8f | 2026-12-11T04:27:09+00:00 | 79 | claude-sonnet-5-5 | 11 | 10800 | 250311 | 54014 | 62230 | 0.3491 | 78 | 0 | 0 | 0 | 0 | 29309 | 13 | 0 | high |
+| technologia | 3e0a55bc-3652-4b75-b9df-f4c25860dd38 | 2026-12-11T04:28:39+00:00 | 100 | claude-sonnet-5-5 | 18 | 12993 | 710514 | 88258 | 98332 | 0.5540 | 98 | 2 | 0 | 0 | 0 | 37595 | 22 | 0 | high |
 
 ## Pierwszy kawałek
