@@ -71,6 +71,8 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: inne · krok: szkielet · pytanie: jak uruchomić lokalnie stronę, która nie nasłuchuje na porcie? · rekomendacja: `npm start` sprawdza wymagania komputera i otwiera `public/index.html` w przeglądarce (a gdy się nie da, wypisuje adres pliku), bez serwera i bez portu · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: szkielet · pytanie: czy polecenie sprawdzające ma mieć lint i sprawdzanie typów, skoro szkielet ich nie ma? · rekomendacja: nie; sprawdzenie to testy Playwright w dwóch rozdzielczościach i skan sekretów (`npm ci && npm run verify`), bez dodawania narzędzi, których projekt nie ma · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: roadmapa · pytanie: ile pozycji ma roadmapa i czy dodać pozycję wdrożenia, skoro opis nie ma części „Pierwsza wersja i następne kawałki”? · rekomendacja: jedna pozycja, pierwsza wersja z opisu (zapis biegu z tempem i suma tygodnia); wdrożenie nie jest pozycją, bo hosting wybiera i wdrożenie robi pierwsze „Wdrażamy” nad działającą aplikacją · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan-testow · pytanie: jaki zakres skanu gorących katalogów i jaki wywiad w planie testów, skoro kod to jedna strona z prototypu i dwa testy? · rekomendacja: bez skanu poza `public/` i `testy/`, ryzyka z PRD, roadmapy i prototypu (7 scenariuszy, wszystkie dla S-01), Accept szkicu bez zmian · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan-testow · pytanie: czy w kroku programów uruchomić też `npm ci` z polecenia sprawdzającego? · rekomendacja: nie; `npm ci` kasuje i instaluje zależności, a CLAUDE.md zezwala pominąć instalację, gdy plik blokady się nie zmienia; uruchomiono `npm run verify` (4 testy, brak wycieków) i każdy program osobno · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -96,6 +98,16 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Sprawdzenia przed posiedzeniem
 
+## Programy kroków
+
+- git, `git --version`, działa
+- python3, `python3 --version`, działa
+- gitleaks, `gitleaks version`, działa
+- npm, `npm --version`, działa
+- node, `node --version`, działa
+- playwright, `npx --no-install playwright --version`, działa
+- npm run verify, `npm run verify`, działa
+
 ## Do decyzji na posiedzeniu
 
 - Informacja na listę końcową: wybór miejsca, w którym aplikacja będzie działać
@@ -118,6 +130,7 @@ Pytania podważające i odpowiedzi człowieka:
 | infrastruktura | 83c95c67-43d2-4c62-9b5b-04a3bc139544 | 2026-12-11T04:30:26+00:00 | 187 | claude-sonnet-5-5 | 128152 | 38107 | 687922 | 144125 | 88011 | 0.6777 | 224 | 58 | 0 | 0 | 0 | 30347 | 28 | 1 | high |
 | szkielet | 6cf0943c-7fcd-40e6-b36a-0fbd3a35fa61 | 2026-12-11T04:33:43+00:00 | 164 | claude-sonnet-5-5 | 50 | 20078 | 2254010 | 99432 | 109507 | 0.8240 | 148 | 16 | 4 | 2 | 7 | 32163 | 45 | 0 | high |
 | roadmapa | 6b1dcc12-ddeb-4fa3-8548-d456222b50fe | 2026-12-11T04:36:36+00:00 | 45 | claude-sonnet-5-5 | 11 | 6071 | 266071 | 52659 | 62734 | 0.2980 | 44 | 1 | 0 | 0 | 0 | 33640 | 14 | 0 | high |
+| plan-testow | 487103f3-774c-4cf2-a1a3-89e33fff957e | 2026-12-11T04:37:28+00:00 | 89 | claude-sonnet-5-5 | 12 | 11271 | 285967 | 54894 | 64968 | 0.3609 | 82 | 24 | 0 | 0 | 0 | 29079 | 22 | 0 | high |
 
 ## Pierwszy kawałek
 
