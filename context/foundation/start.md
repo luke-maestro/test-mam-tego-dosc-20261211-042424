@@ -63,6 +63,11 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: inne · krok: technologia · pytanie: w czym zbudować Dziennik biegów: zostać przy technologii zaakceptowanego prototypu (zwykła strona HTML, CSS i JavaScript, bez budowania i bez biblioteki wyglądu) czy wziąć framework z krokiem budowania? · rekomendacja: zostać przy technologii prototypu, bo to jeden ekran bez serwera, bazy i kont, a sam CSS prototypu buduje ciemne tło i duże liczby · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: technologia · pytanie: którą wersję Node.js wpisać do mise.toml (potrzebna do testów Playwright i narzędzi projektu)? · rekomendacja: bieżąca wersja LTS z opisu, 26.15.0 (mise latest node@lts), do instalacji po akceptacji · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: technologia · pytanie: jaki hosting zaproponować w tech-stack.md? · rekomendacja: hosting plików statycznych z podglądem gałęzi (propozycja cloudflare-pages, nic nie wiąże; wybiera krok infrastruktura) · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: kto otwiera aplikację i jej podglądy, czyli czy potrzebny jest adres dla innych osób z internetu? · rekomendacja: adres produkcji otwiera tylko biegaczka na swoim telefonie (bez logowania, bo bez kont), a podglądy otwiera tylko właściciel konta hostingu · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: gdzie uruchomić Dziennik biegów: serwer Factory w prywatnej sieci czy hosting plików statycznych z podglądem gałęzi? · rekomendacja: hosting plików statycznych Cloudflare Workers (zamiast propozycji Cloudflare Pages), bo wysyła wersję bez włączenia, ma podgląd z ochroną i cofnięcie jednym poleceniem, a plan darmowy wystarcza · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: czy połączyć hosting bezpośrednio z repo, żeby podglądał każdą gałąź? · rekomendacja: nie; jeden workflow od wysłania gałęzi głównej wysyła wersję na podgląd, a potem na produkcję, zgodnie z wymaganiami wersji próbnej Factory · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: czy szkielet potrzebuje konta przed startem? · rekomendacja: nie; strona i testy działają lokalnie bez kont, a konto Cloudflare jest potrzebne dopiero do wdrożenia · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: czy zapisać sprawę bezpieczeństwa w rejestrze ograniczeń? · rekomendacja: nie; nie ma jeszcze zależności ani audytu, a otwarty podgląd nie zawiera danych biegaczki (ryzyko jest w rejestrze ryzyk infrastruktury) · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -90,6 +95,11 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Do decyzji na posiedzeniu
 
+- Informacja na listę końcową: wybór miejsca, w którym aplikacja będzie działać
+  - Opis: Dziennik biegów będzie działał pod publicznym adresem w internecie, który otworzysz na telefonie bez logowania; Twoje biegi i tak zostają tylko w przeglądarce Twojego telefonu, więc nikt inny ich pod tym adresem nie zobaczy. Przed publikacją każda nowa wersja ląduje najpierw na osobnym adresie podglądu, a gdy coś pójdzie źle, wracamy do poprzedniej wersji jednym poleceniem. Do zbudowania i sprawdzenia aplikacji na komputerze nie potrzeba żadnego konta; darmowe konto w usłudze hostingowej jest potrzebne dopiero przy pierwszej publikacji, a koszt wynosi 0 zł.
+  - Rekomendacja: publikować w darmowym hostingu plików (Cloudflare), bez płatnego planu.
+  - Pytanie: czy zgadzasz się na założenie darmowego konta w usłudze hostingowej przy pierwszej publikacji? Gotowa odpowiedź: „Tak, załóż darmowe konto przy pierwszej publikacji.”
+
 ## Akceptacja
 
 - czas: 2026-12-11 04:26 · kto: człowiek · akceptacja: opis „Co zbuduję” · sha256: 8d4e89286c45894b3c17c18f087fcb93ac40a7165487021e714000c6bfa0fdf0 · odpowiedź: „Akceptuję i buduj”
@@ -102,5 +112,6 @@ Pytania podważające i odpowiedzi człowieka:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | ec3a1694-2905-4ffb-b76b-67a7db779f8f | 2026-12-11T04:27:09+00:00 | 79 | claude-sonnet-5-5 | 11 | 10800 | 250311 | 54014 | 62230 | 0.3491 | 78 | 0 | 0 | 0 | 0 | 29309 | 13 | 0 | high |
 | technologia | 3e0a55bc-3652-4b75-b9df-f4c25860dd38 | 2026-12-11T04:28:39+00:00 | 100 | claude-sonnet-5-5 | 18 | 12993 | 710514 | 88258 | 98332 | 0.5540 | 98 | 2 | 0 | 0 | 0 | 37595 | 22 | 0 | high |
+| infrastruktura | 83c95c67-43d2-4c62-9b5b-04a3bc139544 | 2026-12-11T04:30:26+00:00 | 187 | claude-sonnet-5-5 | 128152 | 38107 | 687922 | 144125 | 88011 | 0.6777 | 224 | 58 | 0 | 0 | 0 | 30347 | 28 | 1 | high |
 
 ## Pierwszy kawałek
