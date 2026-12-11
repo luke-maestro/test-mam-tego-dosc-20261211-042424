@@ -1,0 +1,16 @@
+{
+  "name": "dziennik-biegow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dziennik biegów: jedna strona na telefon, tempo na kilometr i suma kilometrów tygodnia.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/uruchom.mjs",
+    "test": "playwright test",
+    "test:uslugi": "node scripts/testy-uslugi.mjs",
+    "verify": "npm test && gitleaks git --redact --no-banner ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  }
+}

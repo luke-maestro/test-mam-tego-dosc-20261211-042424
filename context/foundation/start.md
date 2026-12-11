@@ -68,6 +68,8 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: inne · krok: infrastruktura · pytanie: czy połączyć hosting bezpośrednio z repo, żeby podglądał każdą gałąź? · rekomendacja: nie; jeden workflow od wysłania gałęzi głównej wysyła wersję na podgląd, a potem na produkcję, zgodnie z wymaganiami wersji próbnej Factory · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: infrastruktura · pytanie: czy szkielet potrzebuje konta przed startem? · rekomendacja: nie; strona i testy działają lokalnie bez kont, a konto Cloudflare jest potrzebne dopiero do wdrożenia · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: infrastruktura · pytanie: czy zapisać sprawę bezpieczeństwa w rejestrze ograniczeń? · rekomendacja: nie; nie ma jeszcze zależności ani audytu, a otwarty podgląd nie zawiera danych biegaczki (ryzyko jest w rejestrze ryzyk infrastruktury) · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: szkielet · pytanie: jak uruchomić lokalnie stronę, która nie nasłuchuje na porcie? · rekomendacja: `npm start` sprawdza wymagania komputera i otwiera `public/index.html` w przeglądarce (a gdy się nie da, wypisuje adres pliku), bez serwera i bez portu · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: szkielet · pytanie: czy polecenie sprawdzające ma mieć lint i sprawdzanie typów, skoro szkielet ich nie ma? · rekomendacja: nie; sprawdzenie to testy Playwright w dwóch rozdzielczościach i skan sekretów (`npm ci && npm run verify`), bez dodawania narzędzi, których projekt nie ma · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -113,5 +115,6 @@ Pytania podważające i odpowiedzi człowieka:
 | prd | ec3a1694-2905-4ffb-b76b-67a7db779f8f | 2026-12-11T04:27:09+00:00 | 79 | claude-sonnet-5-5 | 11 | 10800 | 250311 | 54014 | 62230 | 0.3491 | 78 | 0 | 0 | 0 | 0 | 29309 | 13 | 0 | high |
 | technologia | 3e0a55bc-3652-4b75-b9df-f4c25860dd38 | 2026-12-11T04:28:39+00:00 | 100 | claude-sonnet-5-5 | 18 | 12993 | 710514 | 88258 | 98332 | 0.5540 | 98 | 2 | 0 | 0 | 0 | 37595 | 22 | 0 | high |
 | infrastruktura | 83c95c67-43d2-4c62-9b5b-04a3bc139544 | 2026-12-11T04:30:26+00:00 | 187 | claude-sonnet-5-5 | 128152 | 38107 | 687922 | 144125 | 88011 | 0.6777 | 224 | 58 | 0 | 0 | 0 | 30347 | 28 | 1 | high |
+| szkielet | 6cf0943c-7fcd-40e6-b36a-0fbd3a35fa61 | 2026-12-11T04:33:43+00:00 | 164 | claude-sonnet-5-5 | 50 | 20078 | 2254010 | 99432 | 109507 | 0.8240 | 148 | 16 | 4 | 2 | 7 | 32163 | 45 | 0 | high |
 
 ## Pierwszy kawałek

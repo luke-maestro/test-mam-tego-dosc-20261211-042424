@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dziennik biegów (prototyp)</title>
+<style>
+  body { margin: 0; background: #121212; color: #f2f2f2; font-family: system-ui, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 18px; font-weight: 600; color: #aaa; margin: 8px 0 16px; }
+  .baner { background: #2a2210; color: #f0c060; font-size: 13px; padding: 8px 12px; border-radius: 8px; margin-bottom: 16px; }
+  .tydzien { background: #1e1e1e; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .tydzien .etykieta { color: #aaa; font-size: 14px; }
+  .tydzien .duza { font-size: 64px; font-weight: 700; color: #fc4c02; line-height: 1.1; }
+  .tydzien .duza small { font-size: 24px; color: #aaa; font-weight: 400; }
+  form { background: #1e1e1e; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label { display: block; font-size: 14px; color: #aaa; margin-top: 12px; }
+  input { width: 100%; box-sizing: border-box; font-size: 22px; padding: 10px; margin-top: 4px; background: #121212; color: #fff; border: 1px solid #444; border-radius: 8px; }
+  button { width: 100%; margin-top: 16px; font-size: 20px; padding: 14px; background: #fc4c02; color: #fff; border: 0; border-radius: 8px; font-weight: 600; }
+  .blad { color: #ff7a7a; font-size: 14px; min-height: 18px; margin-top: 8px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { background: #1e1e1e; border-radius: 12px; padding: 14px 16px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  li .data { color: #aaa; font-size: 14px; }
+  li .dystans { font-size: 28px; font-weight: 700; }
+  li .tempo { font-size: 28px; font-weight: 700; color: #fc4c02; }
+  li .tempo small { font-size: 14px; color: #aaa; font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dziennik biegów</h1>
+  <div class="baner">Prototyp: dane są zmyślone i znikają po odświeżeniu strony. W gotowej aplikacji biegi zostają w przeglądarce telefonu.</div>
+
+  <section class="tydzien">
+    <div class="etykieta" id="zakres"></div>
+    <div class="duza"><span id="suma">0</span> <small>km w tym tygodniu</small></div>
+  </section>
+
+  <form id="formularz">
+    <label for="data">Data</label>
+    <input id="data" type="date">
+    <label for="dystans">Dystans (km)</label>
+    <input id="dystans" type="text" inputmode="decimal" placeholder="np. 5,2">
+    <label for="czas">Czas (min:sek albo godz:min:sek)</label>
+    <input id="czas" type="text" inputmode="numeric" placeholder="np. 28:36">
+    <div class="blad" id="blad"></div>
+    <button type="submit">Zapisz bieg</button>
+  </form>
+
+  <ul id="lista"></ul>
+</main>
+
+<script>
+  // Zmyślona historia, tylko w pamięci strony.
+  var biegi = [
+    { data: "2026-12-07", km: 8, sek: 2760 },
+    { data: "2026-12-09", km: 10.3, sek: 3503 }
+  ];
+
+  function dzis() { return new Date("2026-12-11T12:00:00"); }
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function poniedzialek(d) {
+    var r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var dzien = (r.getDay() + 6) % 7;
+    r.setDate(r.getDate() - dzien);
+    return r;
+  }
+  function liczba(km) { return String(Math.round(km * 10) / 10).replace(".", ","); }
+  function minSek(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+
+  function parsujCzas(t) {
+    var cz = t.trim().split(":");
+    if (cz.length < 2 || cz.length > 3) return null;
+    var n = cz.map(Number);
+    for (var i = 0; i < n.length; i++) { if (isNaN(n[i]) || n[i] < 0) return null; }
+    return n.length === 2 ? n[0] * 60 + n[1] : n[0] * 3600 + n[1] * 60 + n[2];
+  }
+
+  function rysuj() {
+    var pon = poniedzialek(dzis());
+    var nie = new Date(pon); nie.setDate(pon.getDate() + 6);
+    var od = iso(pon), doo = iso(nie), suma = 0;
+    document.getElementById("zakres").textContent = "Tydzień " + od + " – " + doo;
+    var posortowane = biegi.slice().sort(function (a, b) { return a.data < b.data ? 1 : -1; });
+    var html = "";
+    posortowane.forEach(function (b) {
+      if (b.data >= od && b.data <= doo) suma += b.km;
+      html += '<li><div><div class="dystans">' + liczba(b.km) + ' km</div><div class="data">' + b.data + " · " + minSek(b.sek) + '</div></div>' +
+        '<div class="tempo">' + minSek(Math.round(b.sek / b.km)) + ' <small>min/km</small></div></li>';
+    });
+    document.getElementById("suma").textContent = liczba(suma);
+    document.getElementById("lista").innerHTML = html;
+  }
+
+  document.getElementById("data").value = iso(dzis());
+  document.getElementById("formularz").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var blad = document.getElementById("blad");
+    var data = document.getElementById("data").value;
+    var km = parseFloat(document.getElementById("dystans").value.replace(",", "."));
+    var sek = parsujCzas(document.getElementById("czas").value);
+    if (!data) { blad.textContent = "Podaj datę."; return; }
+    if (!(km > 0)) { blad.textContent = "Podaj dystans większy od zera."; return; }
+    if (!(sek > 0)) { blad.textContent = "Podaj czas, np. 28:36."; return; }
+    blad.textContent = "";
+    biegi.push({ data: data, km: km, sek: sek });
+    document.getElementById("dystans").value = "";
+    document.getElementById("czas").value = "";
+    rysuj();
+  });
+  rysuj();
+</script>
+</body>
+</html>
