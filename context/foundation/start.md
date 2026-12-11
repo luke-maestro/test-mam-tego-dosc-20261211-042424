@@ -152,3 +152,9 @@ Pytania podważające i odpowiedzi człowieka:
   - nic z pól „Potrzebuje” roadmapy (S-01 niczego nie potrzebuje);
   - konto Cloudflare (darmowe) z tokenem do wdrożenia: dopiero przy pierwszym „Wdrażamy”, nie do S-01.
 - Po posiedzeniu dostępów wyślij: `zrób S-01`
+
+## Pytania do właściciela
+
+- zbędne pytania: 0
+- niepełne pytania: 0
+- decyzje z upoważnienia: 0
