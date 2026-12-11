@@ -121,6 +121,8 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Zatrzymania autopilota
 
+- czas: 2026-12-11 04:39 · krok: lista · powód: lista końcowa czeka na sesję: zacommitowany context/foundation/start.md nie ma sekcji ## Lista końcowa. Pokaż człowiekowi listę końcową według sekcji „Lista końcowa” w /tmp/przebieg-rozmowy-vt2lfkyz/grupa-1/kopia/docs/start-projektu.md, zapisz ją w nowej sekcji ## Lista końcowa na końcu context/fou… · zrobiono: — · skutek: —
+
 ## Koszty kroków
 
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
