@@ -137,3 +137,18 @@ Pytania podważające i odpowiedzi człowieka:
 ## Pierwszy kawałek
 
 - pierwsza-wersja-dziennika
+
+## Lista końcowa
+
+- Technologia: jedna zwykła strona w HTML, CSS i JavaScript (jak w zaakceptowanym prototypie), biegi zapisują się w przeglądarce telefonu; testy w Playwright w dwóch rozdzielczościach, hosting Cloudflare Workers (pliki statyczne, plan darmowy).
+- Uruchomienie lokalne: `npm start`
+- Polecenie sprawdzające (`npm ci && npm run verify`): 4 testy przeszły, skan sekretów bez wycieków (uruchomione w kontenerze projektu).
+- Roadmapa: jedna pozycja, S-01 „pierwsza-wersja-dziennika” (zapis biegu z tempem, lista, suma tygodnia, zapis w przeglądarce telefonu). Polecany pierwszy kawałek: S-01.
+- Scenariusz pierwszej wersji: (1) biegaczka wpisuje datę, dystans 5,2 km i czas 28:36 i widzi bieg na liście z tempem 5:30 min/km, także po odświeżeniu strony; (2) trzy biegi z jednego tygodnia (5,2 km, 8 km i 10,3 km) dają sumę tygodnia 23,5 km; oba kroki sprawdza test w przeglądarce na komputerze (1280×800) i telefonie (390×844).
+- Pytania rozstrzygnięte przez agenta: 15 (PRD od zera i wielkości; technologia, wersja Node.js, hosting; adres tylko dla biegaczki, Cloudflare Workers bez połączenia repo, brak konta przed startem, bez wpisu w rejestrze ograniczeń; `npm start` bez serwera, polecenie sprawdzające bez lintu; jedna pozycja roadmapy; zakres planu testów i `npm ci`). Pełne linie są w `## Pytania do człowieka`.
+- Czas i koszt kroków: 6 kroków z modelem, razem 664 s (ok. 11 min) i ok. 3,06 USD (prd 0,35, technologia 0,55, infrastruktura 0,68, szkielet 0,82, roadmapa 0,30, plan-testow 0,36).
+- Repo na GitHubie: https://github.com/luke-maestro/test-mam-tego-dosc-20261211-042424
+- Żeby cała roadmapa poszła bez ciebie, przygotuj:
+  - nic z pól „Potrzebuje” roadmapy (S-01 niczego nie potrzebuje);
+  - konto Cloudflare (darmowe) z tokenem do wdrożenia: dopiero przy pierwszym „Wdrażamy”, nie do S-01.
+- Po posiedzeniu dostępów wyślij: `zrób S-01`
